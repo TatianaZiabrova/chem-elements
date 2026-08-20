@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- index.html — markup/skeleton only; all interactivity lives in app.js -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Химические элементы</title>
+  <meta name="description" content="Учим названия, символы и произношение химических элементов" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🧪 Химия для детей</div>
+      <nav class="tabs">
+        <button id="nav-home" class="active" data-view="home">Главная</button>
+        <button id="nav-learn" data-view="learn">Изучение</button>
+        <button id="nav-test" data-view="test">Проверка</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HOME VIEW ============ -->
+    <section id="view-home" class="view">
+      <h1>Учим химические элементы</h1>
+      <p class="lead">Запоминай названия, символы и произношение элементов в двух режимах: «Изучение» (карточки) и «Проверка» (тест).</p>
+
+      <div class="panel">
+        <h2>Твой прогресс</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="value" id="home-accuracy">—</div>
+            <div class="label">верных ответов</div>
+          </div>
+          <div class="stat-box">
+            <div class="value" id="home-total">0</div>
+            <div class="label">всего попыток</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Слабые элементы</h2>
+        <ul class="weak-list" id="weak-list"></ul>
+        <p class="empty-note hidden" id="weak-empty">Пока нет данных — начни изучение или тест!</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" data-view="learn">Начать изучение</button>
+        <button class="btn btn-primary" data-view="test">Пройти проверку</button>
+      </div>
+
+      <button class="btn btn-danger btn-block" id="reset-progress" style="margin-top:18px;">Сбросить прогресс</button>
+    </section>
+
+    <!-- ============ LEARN VIEW ============ -->
+    <section id="view-learn" class="view hidden">
+      <div id="learn-setup">
+        <h1>Изучение</h1>
+        <p class="lead">Выбери, что показывать на лицевой стороне карточки.</p>
+        <div class="mode-grid">
+          <button class="mode-card" data-submode="symbol">
+            <div class="title">Знак → всё</div>
+            <div class="desc">На карточке — химический символ, например «Fe». Переверни, чтобы узнать название и произношение.</div>
+          </button>
+          <button class="mode-card" data-submode="name">
+            <div class="title">Название → всё</div>
+            <div class="desc">На карточке — название элемента. Переверни, чтобы узнать символ и произношение.</div>
+          </button>
+          <button class="mode-card" data-submode="pronunciation">
+            <div class="title">Произношение → всё</div>
+            <div class="desc">На карточке — то, как элемент произносится. Переверни, чтобы узнать название и символ.</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="learn-session" class="hidden">
+        <div class="progress-label" id="learn-progress-label">1 / …</div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="learn-progress-fill"></div></div>
+
+        <div class="card-scene">
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-face flashcard-front">
+              <div class="big" id="card-front-text"></div>
+              <div class="flip-hint">Нажми на карточку, чтобы перевернуть</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="big" id="card-back-main"></div>
+              <div class="small" id="card-back-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-danger" id="btn-dont-know">Не знаю</button>
+          <button class="btn btn-primary" id="btn-know">Знаю</button>
+        </div>
+
+        <button class="btn btn-secondary btn-block" id="learn-back" style="margin-top:14px;">← Выбрать другой режим</button>
+      </div>
+
+      <div id="learn-finished" class="hidden panel">
+        <h2>Сессия завершена! 🎉</h2>
+        <p id="learn-finished-summary" class="lead"></p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="learn-again">Повторить</button>
+          <button class="btn btn-secondary" data-view="home">На главную</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEST VIEW ============ -->
+    <section id="view-test" class="view hidden">
+      <div id="test-setup">
+        <h1>Проверка</h1>
+        <p class="lead">Ответь на вопросы про названия, символы и произношение элементов.</p>
+
+        <h2 style="font-size:1rem;">Что проверяем</h2>
+        <div class="toggle-row">
+          <button id="testmode-full" class="active" data-testmode="full">Полный тест</button>
+          <button id="testmode-drill" data-testmode="drill">Тренировка слабых мест</button>
+        </div>
+        <p class="lead" style="margin-top:-6px;font-size:0.88rem;">«Тренировка слабых мест» чаще спрашивает то, в чём чаще всего ошибаются — на основе сохранённой статистики.</p>
+
+        <h2 style="font-size:1rem;">Формат ответа</h2>
+        <div class="toggle-row">
+          <button id="format-choice" class="active" data-format="choice">Выбор варианта</button>
+          <button id="format-text" data-format="text">Ввод текста</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="start-test">Начать проверку</button>
+      </div>
+
+      <div id="test-session" class="hidden">
+        <div class="progress-label" id="test-progress-label">1 / …</div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="test-progress-fill"></div></div>
+
+        <div class="panel">
+          <div class="question-text" id="question-text"></div>
+
+          <div id="answer-choice" class="options-grid"></div>
+
+          <div id="answer-text" class="hidden">
+            <div class="text-answer-row">
+              <input type="text" id="text-input" placeholder="Введи ответ..." autocomplete="off" />
+              <button class="btn btn-primary" id="text-submit">Ответить</button>
+            </div>
+          </div>
+
+          <div id="answer-feedback" class="feedback-box hidden"></div>
+        </div>
+
+        <button class="btn btn-secondary btn-block" id="test-quit">← Прервать проверку</button>
+      </div>
+
+      <div id="test-results" class="hidden">
+        <div class="panel score-display">
+          <div class="score-number" id="score-number">0 / 0</div>
+          <div class="score-label">верно</div>
+        </div>
+
+        <div class="panel">
+          <h2>Ошибки</h2>
+          <ul class="mistake-list" id="mistake-list"></ul>
+          <p class="empty-note hidden" id="mistake-empty">Ни одной ошибки — отлично!</p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="test-retry">Пройти ещё раз</button>
+          <button class="btn btn-secondary" data-view="home">На главную</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Химические элементы · тренажёр для запоминания</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
